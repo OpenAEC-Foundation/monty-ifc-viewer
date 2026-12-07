@@ -1,5 +1,6 @@
 import { CLIENT_CONFIGS, PHASE_STYLES, type Project, type MontyConfig } from "./projects-config";
 import { loadThumbnail, mkPlaceholder } from "./thumbnail-loader";
+import { showCredits } from "../ui/credits";
 
 declare global {
   interface Window {
@@ -244,5 +245,7 @@ document.getElementById("search")!.addEventListener("input", (e) => {
   query = (e.target as HTMLInputElement).value.toLowerCase().trim();
   apply();
 });
+
+document.getElementById("credits-button")?.addEventListener("click", showCredits);
 
 apply();
