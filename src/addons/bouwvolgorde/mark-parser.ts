@@ -123,9 +123,11 @@ export async function parseMarks(
 
   // Add all non-marked node IDs to unmarkedIds (generic models, annotations, etc.)
   const markedSet = new Set(allMarkedIds);
+  const unmarkedSet = new Set(unmarkedIds);
   for (const id of allNodeIds) {
-    if (!markedSet.has(id) && !unmarkedIds.includes(id)) {
+    if (!markedSet.has(id) && !unmarkedSet.has(id)) {
       unmarkedIds.push(id);
+      unmarkedSet.add(id);
     }
   }
 

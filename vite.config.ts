@@ -18,12 +18,18 @@ const cleanUrlRoutes: Plugin = {
     server.middlewares.use((req, _res, next) => {
       const orig = req.url ?? "/";
       const [path, query] = orig.split("?", 2);
+      const qs = query ? "?" + query : "";
 
-      if (path === "/" || path === "/landing" || path === "/landing/") return next();
+      // Vite treats ?url specially for imports. Resolve the root HTML explicitly
+      // so shared Speckle links are served as navigation, not as file imports.
+      if (path === "/") {
+        req.url = VIEWER_HTML + qs;
+        return next();
+      }
+      if (path === "/landing" || path === "/landing/") return next();
       if (isAsset(path)) return next();
 
       const segs = path.split("/").filter(Boolean);
-      const qs = query ? "?" + query : "";
       if (segs.length === 1) {
         req.url = LANDING_HTML + qs;
       } else if (segs.length === 2) {
