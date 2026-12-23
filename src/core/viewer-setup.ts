@@ -44,6 +44,7 @@ export function speckleServerFrom(search: string): string {
 const SPECKLE_SERVER = typeof window === "undefined" ? DEFAULT_SPECKLE_SERVER : speckleServerFrom(window.location.search);
 
 export interface ViewerInstance {
+  resetArchiveView?: (transition: boolean) => void;
   viewer: IViewer;
   camera: CameraController;
   selection: SelectionExtension;

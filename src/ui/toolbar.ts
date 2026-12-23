@@ -192,7 +192,8 @@ export function createToolbar(instance: ViewerInstance): HTMLElement {
         instance.sections.enabled = false;
         instance.sections.visible = false;
         resetExplode(instance);
-        instance.camera.setCameraView([], true);
+        if (instance.resetArchiveView) instance.resetArchiveView(true);
+        else instance.camera.setCameraView([], true);
         Object.keys(toggleStates).forEach((k) => {
           toggleStates[k] = false;
         });

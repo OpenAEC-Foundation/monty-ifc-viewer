@@ -1,4 +1,5 @@
 import { initViewer, type ViewerInstance } from "./core/viewer-setup";
+import { setupArchiveView } from "./core/archive-view";
 import { parseStreamParams, loadStream, loadObjects, type StreamParams, type LoadedModel } from "./core/stream-loader";
 import { getHost, readIntent, restartWith, installWorkplaceTools, type SiteHost, type WorkplaceTool } from "./core/host";
 import { createProjectBrowser } from "./ui/project-browser";
@@ -128,7 +129,9 @@ async function startViewer(load: Load, projectId: string, back: (() => void) | n
     }
 
     // Zoom to fit after loading
-    instance.camera.setCameraView([], true);
+    if (models.length === 1 && models[0].archive) setupArchiveView(instance, container);
+    if (instance.resetArchiveView) instance.resetArchiveView(true);
+    else instance.camera.setCameraView([], true);
 
     // Left toolbar (model toggle + filter button in one bar)
     const leftToolbar = document.createElement("div");

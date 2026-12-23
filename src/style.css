@@ -53,6 +53,14 @@ body {
   color: var(--text-primary);
 }
 
+#viewer-container.archive-view {
+  background: linear-gradient(#fff, #ece9e4);
+}
+
+.dark-theme #viewer-container.archive-view {
+  background: linear-gradient(#34353e, #191a23);
+}
+
 #viewer-container {
   width: 100%;
   height: 100%;
