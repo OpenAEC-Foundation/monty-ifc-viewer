@@ -2,6 +2,7 @@ import { SpeckleLoader, LoaderEvent, type IViewer, type WorldTree } from "@speck
 import { ObjectLoader2Factory } from "@speckle/objectloader2";
 import { SPECKLE_SERVER } from "./viewer-setup";
 import { rememberObjects } from "./objects";
+import { archiveObjects } from "./archive-view";
 import type { SpeckleObject } from "./host";
 
 export interface StreamParams {
@@ -16,6 +17,7 @@ interface BranchInfo {
 }
 
 export interface LoadedModel {
+  archive?: boolean;
   name: string;
   objectId: string;
   url: string;
@@ -264,12 +266,13 @@ export async function loadObjects(
     if (!top) continue;
     const below = Object.keys((top.__closure as Record<string, number> | undefined) ?? {});
     const own = [top, ...below.map((id) => byId.get(id)).filter((object): object is SpeckleObject => Boolean(object))];
-    const loader = new MemoryLoader(viewer.getWorldTree(), own);
+    const archive = archiveObjects(top, own);
+    const loader = new MemoryLoader(viewer.getWorldTree(), archive ?? own);
     loader.on(LoaderEvent.LoadProgress, (args: { progress: number }) => {
       onProgress?.((loaded + args.progress) / roots.length);
     });
     await viewer.loadObject(loader, true);
-    models.push({ name: root.name, objectId: root.objectId, url: loader.resource });
+    models.push({ name: root.name, objectId: root.objectId, url: loader.resource, archive: !!archive });
     loaded++;
   }
   if (models.length === 0) throw new Error("Geen modellen gevonden in dit project");
