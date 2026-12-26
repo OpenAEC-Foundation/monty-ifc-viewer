@@ -54,6 +54,10 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-22.04
+    env:
+      # The display libraries come from the computer itself. An older copy inside the
+      # AppImage clashes with a newer Mesa and leaves the window blank (EGL_BAD_PARAMETER).
+      LINUXDEPLOY_EXCLUDED_LIBRARIES: 'libwayland-client.so*;libwayland-cursor.so*;libwayland-egl.so*;libwayland-server.so*;libxkbcommon.so*;libxcb-randr.so*;libxcb-render.so*;libxcb-shm.so*;libXau.so*;libXdmcp.so*'
     steps:
       - uses: actions/checkout@v4
 

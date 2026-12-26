@@ -1751,7 +1751,7 @@ dependencies = [
 
 [[package]]
 name = "monty-ifc-viewer"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "serde",
  "serde_json",
