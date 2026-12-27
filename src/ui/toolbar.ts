@@ -1,4 +1,5 @@
 import { type ViewerInstance, MeasurementType } from "../core/viewer-setup";
+import { showCredits } from "./credits";
 
 // SVG icons from Speckle viewer (specklesystems/speckle-server)
 const ICONS: Record<string, string> = {
@@ -223,6 +224,12 @@ export function createToolbar(instance: ViewerInstance): HTMLElement {
           btn.innerHTML = isDark ? ICONS.themeLight : ICONS.themeDark;
         }
       },
+    },
+    {
+      id: "credits",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>`,
+      title: "Over Monty en credits",
+      onClick: showCredits,
     },
   ];
 

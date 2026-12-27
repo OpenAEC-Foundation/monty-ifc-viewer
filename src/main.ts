@@ -55,10 +55,7 @@ async function main(): Promise<void> {
     }
     const fromSlug = search.get("from");
     if (fromSlug) backTarget = landingPath(fromSlug);
-    // Scrub legacy params from the URL bar after load
-    if (search.has("project") || search.has("url") || search.has("model") || search.has("object") || search.has("from")) {
-      window.history.replaceState({}, "", window.location.pathname);
-    }
+    // Keep model/server parameters so refreshing or sharing this link opens the same model.
   }
 
   // Initialize Speckle viewer
@@ -245,7 +242,9 @@ async function main(): Promise<void> {
     initBouwvolgorde(instance, streamParams.projectId, overlay, leftToolbar);
   } catch (error) {
     console.error("Model load failed:", error);
-    showMessage("Model kon niet worden geladen. Controleer de stream URL.");
+    showMessage(error instanceof Error
+      ? `Model kon niet worden geladen. ${error.message}`
+      : "Model kon niet worden geladen. Controleer de projectlink en probeer het opnieuw.");
   }
 }
 

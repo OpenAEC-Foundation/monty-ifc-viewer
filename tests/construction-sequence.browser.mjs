@@ -1,12 +1,7 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { base, browserName, launchBrowser } from './browser-setup.mjs';
 
-const base = process.env.MONTY_BASE_URL ?? 'http://127.0.0.1:4173';
-const browser = await chromium.launch({
-  headless: true,
-  executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
-  args: ['--enable-unsafe-swiftshader'],
-});
+const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 960, height: 640 } });
 const errors = [];
 const logs = [];
@@ -80,7 +75,7 @@ try {
   assert.equal(await page.locator('.bv-label').textContent(), pausedLabel);
   await page.getByTitle('Reset bouwvolgorde').click();
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ base, phases: 386, markedElements: 388, types: 13, collections: 11, errors, logs: logs.filter(l => l.startsWith('Bouwvolgorde:')) }, null, 2));
+  console.log(JSON.stringify({ base, browserName, phases: 386, markedElements: 388, types: 13, collections: 11, errors, logs: logs.filter(l => l.startsWith('Bouwvolgorde:')) }, null, 2));
 } catch (error) {
   console.error({ errors, logs });
   throw error;

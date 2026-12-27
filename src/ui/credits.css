@@ -1,0 +1,36 @@
+#monty-credits {
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--border-subtle, #ddd);
+  border-radius: 12px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-primary, #1a1a2e);
+  font: 14px/1.6 system-ui, sans-serif;
+}
+
+#monty-credits::backdrop { background: rgb(0 0 0 / 55%); }
+#monty-credits h2 { margin: 12px 0; font-size: 21px; }
+#monty-credits h3 { margin: 16px 0 8px; font-size: 16px; }
+#monty-credits p { margin: 12px 0; }
+#monty-credits ul { margin: 8px 0; padding-left: 24px; }
+#monty-credits a { color: inherit; text-decoration: underline; }
+#monty-credits a:focus-visible, #monty-credits button:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 3px;
+}
+
+#monty-credits .credits-close {
+  float: right;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-subtle, #ddd);
+  border-radius: 6px;
+  background: var(--bg-toolbar, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
